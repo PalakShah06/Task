@@ -1,0 +1,19 @@
+<form method="get">
+  <input type="text" name="query" placeholder="Search cocktails..." value="{{ query }}">
+  <button type="submit">Search</button>
+</form>
+
+{% if results %}
+  <ul>
+    {% for cocktail in results %}
+      <li>
+        <h3>{{ cocktail.name }}</h3>
+        <img src="{{ cocktail.image }}" alt="{{ cocktail.name }}" width="150">
+        <p><strong>Ingredients:</strong> {{ cocktail.ingredients }}</p>
+        <p><strong>Instructions:</strong> {{ cocktail.instructions }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No cocktails found for "{{ query }}".</p>
+{% endif %}
