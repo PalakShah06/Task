@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GUESS GAME</title>
+        <link rel ="stylesheet" href="game.css">
+    </head>
+    <body>
+        <h1>Welcome!!</h1>
+        <h3>To win, you have to guess the number correctly before you run out of your seven lives.</h3>
+        <h3>Guess a number between 1 to 100</h3>
+        <input id="user" placeholder="What's your guess!" class="textbox">
+        <button id="check" class="btn">Check your answer</button>
+        <p id ="result"></p>
+        <p id ="lives">Lives left: 7</p>
+        <p id="guess" >Your guesses:</p>
+
+        <script>
+            let count =7;
+            let guess =[];
+            const ans = Math.floor(Math.random()*100)+1;
+            document.getElementById("check").addEventListener("click",function()
+            {
+                const val = Number(document.getElementById("user").value);
+
+                if(val<1||val>100){
+                    document.getElementById("result").textContent="Please enter a number between 1 and 100.";
+                    return;
+                }
+                if(count>0)
+                {
+                    guess.push(val);
+                if(val==ans){
+                    document.getElementById("result").textContent = " You are Correct!";
+                    document.getElementById("check").disabled = true;
+                    document.getElementById("user").disabled = true;
+                }
+                else{
+                    count--;
+                    document.getElementById("lives").textContent = "Lives left: " + count;
+                    document.getElementById("guess").textContent = "Your guesses: "+guess.join(", ");
+                    if(count==0){
+                        document.getElementById("result").textContent = ` Game Over! The correct number was ${ans}.`;
+                        document.getElementById("check").disabled = true;
+                        document.getElementById("user").disabled = true;
+                    }
+                    else{
+                        document.getElementById("result").textContent = val > ans ? "Guess lower" : "Guess higher";
+                    }
+                    
+                }
+                document.getElementById("user").value = "";
+                document.getElementById("user").focus();
+                }
+            });
+        </script>
+    </body>
+</html>
